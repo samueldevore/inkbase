@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="inkbase-logo.png"><title>Inkbase</title><link rel="stylesheet" href="style.css?v=10"></head>
+<body>
+<header><div><h1>INKBASE</h1><p>Lorcana card catalog, collection & deck builder</p></div></header>
+<main><nav class="tabs"><button class="tab active" onclick="showTab('browse')">Browse</button><button class="tab" onclick="showTab('collection')">Collection</button><button class="tab" onclick="showTab('decks')">Decks</button><button class="tab" onclick="showTab('trades')">Trades</button><button class="tab" onclick="showTab('import')">Import</button></nav><section id="browse" class="view">
+<section class="toolbar">
+<input id="search" placeholder="Search names, abilities, characters...">
+<select id="ink"><option>All inks</option><option>Amber</option><option>Amethyst</option><option>Emerald</option><option>Ruby</option><option>Sapphire</option><option>Steel</option></select>
+<select id="rarity"><option>All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Super Rare</option><option>Legendary</option><option>Enchanted</option><option>Promo</option></select>
+<select id="type"><option>All types</option><option>Character</option><option>Action</option><option>Item</option><option>Location</option></select>
+<select id="set"><option value="All">All sets</option></select>
+</section>
+<div id="status" class="status">Connecting to the card catalog…</div>
+<div class="layout"><section><div id="grid" class="grid"></div></section></div>
+</main>
+</section><section id="collection" class="view hidden"><div class="hero"><h2>My Collection</h2><p>Cards you own.</p><div class="collection-total">Collection value <strong id="collection-total">$0.00</strong></div></div><div id="collection-list"><p class="empty">Collection is ready to use.</p></div></section><section id="decks" class="view hidden">
+<div class="hero"><h2>My Decks</h2><p>Create a deck, open it, and build it card by card.</p></div>
+<div class="create-deck"><input id="new-deck-name" placeholder="Deck name..."><button class="create-btn" onclick="createDeck()">Create Deck</button></div>
+<div id="decks-list"><p class="empty">You haven't created any decks yet.</p></div>
+</section><section id="trades" class="view hidden">
+<div class="hero"><h2>Trade Binder</h2><p>Add cards you want to trade, then export a shareable binder with card images.</p></div>
+<div class="trade-actions"><button class="create-btn" onclick="exportTrades()">Export Trade Binder</button><button class="secondary-btn" onclick="copyTradeShare()">Copy Share Data</button></div>
+<div id="trades-list" class="trade-grid"><p class="empty">Your trade binder is empty.</p></div>
+</section><section id="import" class="view hidden">
+<div class="hero"><h2>Import Cards</h2><p>Upload a photo of one or more Lorcana cards. Inkbase will read the card names, match them against the catalog, and let you confirm them before adding them to your collection.</p></div>
+<div class="import-panel">
+  <div class="import-upload" id="import-dropzone">
+    <input id="import-files" type="file" accept="image/*" multiple hidden>
+    <div class="import-upload-icon">📷</div>
+    <h3>Drop card photos here</h3>
+    <p>or choose one or more photos from your device</p>
+    <button class="create-btn" type="button" onclick="document.getElementById('import-files').click()">Choose Photos</button>
+    <small>Photos stay in your browser. OCR is performed in your browser using Tesseract.</small>
+  </div>
+  <div id="import-progress" class="import-progress hidden"></div>
+  <div class="import-results-head"><div><h3>Import Queue</h3><p id="import-count">No cards detected yet.</p></div><div class="import-actions"><button class="secondary-btn" onclick="clearImportQueue()">Clear</button><button class="create-btn" onclick="confirmImport()">Add All to Collection</button></div></div>
+  <div id="import-results" class="import-results"><p class="empty">Upload a photo to start.</p></div>
+</div>
+</section><div id="modal" class="modal hidden"><div class="modalbox"><button class="close" onclick="hideModal()">×</button><div id="detail"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="app.js?v=10"></script><footer class="site-footer"><span>Inkbase is free to use.</span><a class="coffee-link" href="https://buymeacoffee.com/samueldevore" target="_blank" rel="noopener noreferrer">☕ Support Inkbase</a></footer></body></html>
